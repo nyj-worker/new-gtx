@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>남양주 GTX 교통 대전환</title>
+<meta name="claude:search" content="남양주시의 GTX-D·E·F 신설과 서울 6·8호선 연장, 불암산 터널을 소개하는 한국어 발표용 슬라이드 웹사이트입니다. 화살표 키나 버튼으로 장을 넘기며, 노선도를 눌러 노선별로 강조하고 동네별 교통 변화를 확인하고 공유 문구를 복사할 수 있습니다. 흰 바탕과 짙은 남색 장면을 번갈아 쓰고 노선 색으로 강조한 프레젠테이션, PPT, 정책 설명 자료 형식입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --paper:light-dark(#fbfbf9,#12161f);
+  --paper2:light-dark(#f0f1ec,#1a1f2b);
+  --ink:light-dark(#121826,#eef0f4);
+  --soft:light-dark(#4a5263,#b4bac7);
+  --line:light-dark(#dcdfe5,#2c3342);
+  --deep:#0f1628;
+  --deep2:#18223a;
+  --dIn:#e3eaf7;
+  --dSoft:#a9b4ca;
+  --D:#c4167f; --D2:#f0a5cf;
+  --E:#7a5230; --Elt:#d9a679;
+  --F:#0e7c43; --F2:#86cf73;
+  --L6:#c86b12; --L8:#e0386b;
+  --gold:#f2b705;
+  --hd:'Archivo','Noto Sans KR',Arial,sans-serif;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--deep);color:var(--ink);font:17px/1.6 'Noto Sans KR',Arial,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased;word-break:keep-all}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+b,strong{font-weight:700}
+
+/* deck */
+.deck{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;overflow-x:hidden;background:var(--paper);color:var(--ink);position:relative}
+.slide.dk{background:var(--deep);color:var(--dIn)}
+.in{min-height:100%;max-width:1320px;margin:0 auto;padding:clamp(28px,6vh,72px) clamp(20px,5vw,72px) 110px;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3.5vh,36px)}
+.kick{font-size:15px;font-weight:700;color:var(--D)}
+.dk .kick{color:var(--D2)}
+.ttl{font-family:var(--hd);font-weight:900;font-size:clamp(30px,4.2vw,54px);line-height:1.12;letter-spacing:-.02em}
+.lead{font-size:clamp(16px,1.35vw,20px);color:var(--soft);max-width:62ch}
+.dk .lead{color:var(--dSoft)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.on .rv{opacity:1;transform:none}
+.on .rv:nth-child(2){transition-delay:.08s}.on .rv:nth-child(3){transition-delay:.16s}.on .rv:nth-child(4){transition-delay:.24s}.on .rv:nth-child(5){transition-delay:.32s}.on .rv:nth-child(6){transition-delay:.4s}
+
+/* chrome */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;gap:12px;padding:12px clamp(12px,3vw,32px);pointer-events:none}
+.bar>*{pointer-events:auto}
+.pg{font-family:var(--hd);font-weight:700;font-size:14px;padding:8px 14px;border-radius:99px;background:rgba(15,22,40,.82);color:#fff;backdrop-filter:blur(8px);font-variant-numeric:tabular-nums}
+.sp{flex:1}
+.cb{width:46px;height:46px;border-radius:50%;border:0;background:rgba(15,22,40,.82);color:#fff;display:grid;place-items:center;backdrop-filter:blur(8px);transition:background .2s}
+.cb:hover{background:var(--D)}
+.cb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.prog{position:fixed;left:0;top:0;height:4px;background:linear-gradient(90deg,var(--D),var(--F));z-index:21;transition:width .4s ease}
+.ov{position:fixed;inset:0;z-index:30;background:rgba(10,14,26,.94);backdrop-filter:blur(6px);display:none;overflow:auto;padding:clamp(20px,5vw,60px)}
+.ov.open{display:block}
+.ov h2{color:#fff;font-size:22px;margin-bottom:18px}
+.ovg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.ovg button{text-align:left;border:1px solid #2c3755;background:#151e34;color:#e3eaf7;border-radius:14px;padding:16px;min-height:88px;transition:border-color .2s,transform .2s}
+.ovg button:hover,.ovg button.cur{border-color:var(--D2);transform:translateY(-2px)}
+.ovg i{font-style:normal;display:block;font-family:var(--hd);font-weight:800;color:var(--D2);font-size:14px;margin-bottom:4px}
+.hint{position:fixed;right:clamp(12px,3vw,32px);top:16px;z-index:20;font-size:13px;color:#cfd6e6;background:rgba(15,22,40,.7);padding:6px 12px;border-radius:99px;transition:opacity .6s}
+.hint.hide{opacity:0;pointer-events:none}
+
+/* map */
+.map{position:relative;aspect-ratio:567/717;width:100%;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.map img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.map .veil{position:absolute;inset:0;background:rgba(255,255,255,.55);opacity:0;transition:opacity .8s}
+.on .map .veil{opacity:1}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.rt path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.rt .ed{stroke:#fff;stroke-width:8.5}
+.rt .co{stroke-width:5}
+.rt path{stroke-dasharray:100 101;stroke-dashoffset:101}
+.on .rt path{animation:draw 1.3s cubic-bezier(.4,.1,.2,1) forwards}
+.rt.p2 .co{stroke-width:4.2}
+@keyframes draw{to{stroke-dashoffset:0}}
+.rD .co{stroke:var(--D)}.rD.p2 .co{stroke:var(--D2)}
+.rE .co{stroke:var(--E)}
+.rF .co{stroke:var(--F)}.rF.p2 .co{stroke:var(--F2)}
+.lg{transition:opacity .45s}
+.map.fD .lg:not(.gD),.map.fE .lg:not(.gE),.map.fF .lg:not(.gF){opacity:.08}
+.hub circle{fill:var(--gold);stroke:#121826;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+.on .hub circle{animation:pop .5s 1.9s ease-out forwards}
+.hub .pl{fill:none;stroke:var(--gold);stroke-width:2.5;animation:none}
+.on .hub .pl{animation:pulse 2.2s 2.4s ease-out infinite}
+@keyframes pop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+@keyframes pulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(3.2)}}
+.mapbox{width:min(100%,calc((100vh - 150px)*.79));margin:0 auto}
+
+/* cover */
+.cover .ttl{font-size:clamp(38px,5.6vw,80px);line-height:1.04}
+.cover .ttl em{font-style:normal;color:var(--D2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;font-weight:700;font-size:15px;color:#fff}
+.chip.D{background:var(--D)}.chip.E{background:var(--E)}.chip.F{background:var(--F)}.chip.L6{background:var(--L6)}.chip.L8{background:var(--L8)}.chip.R{background:#2f6f8f}.chip.X{background:#5a4bb5}
+.go{display:inline-flex;align-items:center;gap:10px;border:0;background:#fff;color:var(--deep);font-weight:700;padding:14px 22px;border-radius:99px;font-size:16px;min-height:48px;transition:transform .2s}
+.go:hover{transform:translateX(4px)}
+.meta{font-size:14px;color:var(--dSoft)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--ink)}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.st{padding:26px 22px 26px 0;border-bottom:1px solid var(--line)}
+.st+.st{padding-left:22px;border-left:1px solid var(--line)}
+@media(max-width:900px){.st:nth-child(3){border-left:0;padding-left:0}}
+.st small{display:block;font-size:14px;font-weight:700;color:var(--soft)}
+.num{font-family:var(--hd);font-weight:900;font-stretch:112%;font-size:clamp(52px,7vw,104px);line-height:1;letter-spacing:-.03em;margin:12px 0 10px;font-variant-numeric:tabular-nums}
+.num span{font-family:'Noto Sans KR';font-size:.3em;font-weight:900;letter-spacing:0;margin-left:4px}
+.st p{font-size:15px;color:var(--soft)}
+.st .num.D{color:var(--D)}.st .num.F{color:var(--F)}
+
+/* route explorer */
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{border:2px solid var(--line);background:transparent;border-radius:12px;padding:10px 16px;font-weight:700;min-height:46px;display:inline-flex;align-items:center;gap:8px;transition:all .2s}
+.tab i{width:22px;height:6px;border-radius:3px;display:inline-block}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.rinfo{border-left:4px solid var(--c,var(--ink));padding:4px 0 4px 20px;min-height:220px}
+.rinfo h3{font-family:var(--hd);font-size:clamp(24px,2.4vw,34px);font-weight:900;margin-bottom:4px}
+.rinfo .sub{font-weight:700;color:var(--c);margin-bottom:12px}
+.rinfo ul{margin:12px 0 0;padding-left:1.1em;color:var(--soft)}
+.rinfo li{margin:4px 0}
+.fade{animation:fd .45s ease}
+@keyframes fd{from{opacity:0;transform:translateY(8px)}}
+.note{font-size:13.5px;color:var(--soft)}
+.dk .note{color:var(--dSoft)}
+
+/* line strip */
+.strip{position:relative;display:flex;justify-content:space-between;padding:34px 0 0;margin:10px 0}
+.strip:before{content:"";position:absolute;left:12px;right:12px;top:44px;height:8px;border-radius:4px;background:var(--c);transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.4,.1,.2,1) .2s}
+.on .strip:before{transform:scaleX(1)}
+.stn{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;flex:1}
+.stn b{display:block;width:28px;height:28px;border-radius:50%;background:var(--paper);border:6px solid var(--c);opacity:0;transform:scale(.4);transition:all .4s}
+.on .stn b{opacity:1;transform:none}
+.stn span{font-weight:700;font-size:clamp(13px,1.2vw,17px)}
+.stn em{font-style:normal;font-size:12.5px;color:var(--soft);line-height:1.3}
+.stn.ex b{border-style:dashed}
+.stn.hl b{background:var(--gold)}
+.badge{display:inline-block;padding:5px 12px;border-radius:8px;font-size:14px;font-weight:700;background:var(--c);color:#fff}
+
+/* compare bars */
+.cmp{display:grid;gap:14px}
+.cr{display:grid;grid-template-columns:7.5em minmax(0,1fr);align-items:center;gap:14px}
+.cr label{font-size:15px;font-weight:700;color:var(--soft)}
+.dk .cr label{color:var(--dSoft)}
+.tr{height:48px;border-radius:10px;background:rgba(127,140,170,.16);overflow:hidden}
+.fill{height:100%;width:var(--w);border-radius:10px;display:flex;align-items:center;justify-content:flex-end;padding-right:14px;font-family:var(--hd);font-weight:800;font-size:20px;color:#fff;transform:scaleX(0);transform-origin:left;transition:transform 1.3s cubic-bezier(.3,.1,.2,1) .3s}
+.on .fill{transform:none}
+.save{font-family:var(--hd);font-weight:900;font-size:clamp(44px,5vw,72px);line-height:1;color:var(--D2)}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--paper2);border-radius:16px;padding:22px}
+.dk .card{background:var(--deep2)}
+.card h3{font-size:18px;margin-bottom:6px}
+.card p{font-size:15.5px;color:var(--soft)}
+.dk .card p{color:var(--dSoft)}
+.card .big{font-family:var(--hd);font-weight:900;font-size:clamp(30px,3vw,42px);line-height:1.1;margin-bottom:6px}
+
+/* hub */
+.hubg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:600px){.hubg{grid-template-columns:minmax(0,1fr)}}
+.hc{background:var(--deep2);border-radius:18px;padding:24px;border-top:4px solid var(--gold)}
+.hc h3{font-size:clamp(22px,2.2vw,30px);font-weight:900;margin-bottom:12px}
+.hc .chips{margin-bottom:12px}
+.hc p{color:var(--dSoft);font-size:15.5px}
+
+/* tunnel */
+.tun{position:relative;height:clamp(150px,24vh,220px)}
+.tun svg{width:100%;height:100%;display:block}
+.tun .rd{stroke-dasharray:1000;stroke-dashoffset:1000}
+.on .tun .rd{animation:draw2 1.8s .3s ease forwards}
+@keyframes draw2{to{stroke-dashoffset:0}}
+.tunl{display:flex;justify-content:space-between;font-weight:700;font-size:15px;margin-top:6px}
+.specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--ink)}
+@media(max-width:860px){.specs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.specs div{padding:18px 16px 18px 0}
+.specs div+div{padding-left:16px;border-left:1px solid var(--line)}
+@media(max-width:860px){.specs div:nth-child(3){border-left:0;padding-left:0}}
+.specs small{font-size:13.5px;color:var(--soft);font-weight:700}
+.specs strong{display:block;font-family:var(--hd);font-size:clamp(22px,2.2vw,30px);font-weight:900;margin:4px 0}
+.specs p{font-size:14px;color:var(--soft)}
+
+/* sim */
+.rg{display:flex;flex-wrap:wrap;gap:8px}
+.rg button{border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 16px;min-height:46px;font-weight:700;transition:all .2s}
+.rg button[aria-pressed=true]{background:var(--D);border-color:var(--D);color:#fff}
+.res{background:var(--paper2);border-radius:20px;padding:clamp(20px,3vw,32px);display:grid;gap:16px}
+.res h3{font-size:clamp(24px,2.4vw,32px);font-weight:900}
+.res .sum{font-size:clamp(16px,1.3vw,19px)}
+.res .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:600px){.res .two{grid-template-columns:minmax(0,1fr)}}
+.res .two div{background:var(--paper);border-radius:14px;padding:14px 16px}
+.res small{display:block;font-size:13px;font-weight:700;color:var(--soft);margin-bottom:4px}
+.res .two div:last-child small{color:var(--D)}
+
+/* roadmap */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;counter-reset:s}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
+.stp{position:relative;padding:28px 24px 24px 0;border-top:3px solid var(--dSoft)}
+.stp+.stp{padding-left:24px}
+.stp:before{content:"";position:absolute;top:-11px;left:0;width:19px;height:19px;border-radius:50%;background:var(--gold);border:4px solid var(--deep)}
+.stp+.stp:before{left:24px}
+@media(max-width:860px){.stp+.stp{padding-left:0}.stp+.stp:before{left:0}}
+.stp small{font-family:var(--hd);font-weight:800;color:var(--gold);font-size:15px}
+.stp h3{font-size:clamp(20px,1.9vw,26px);font-weight:900;margin:6px 0 10px}
+.stp p{color:var(--dSoft);font-size:15.5px}
+.warn{display:flex;gap:10px;align-items:flex-start;border:1px solid #334063;border-radius:12px;padding:12px 16px;color:var(--dSoft);font-size:14.5px}
+
+/* share */
+.sh{display:grid;gap:14px}
+.sh textarea{width:100%;min-height:clamp(200px,34vh,320px);resize:vertical;border:1px solid var(--line);background:var(--paper2);color:var(--ink);border-radius:16px;padding:18px;font:16px/1.65 'Noto Sans KR',sans-serif}
+.cp{justify-self:start;border:0;background:var(--D);color:#fff;font-weight:700;padding:14px 24px;border-radius:12px;min-height:48px}
+.cp.ok{background:var(--F)}
+.end{font-family:var(--hd);font-weight:900;font-size:clamp(30px,3.6vw,48px);line-height:1.15}
+.end em{font-style:normal;color:var(--D2)}
+
+@media(max-width:860px){.mapbox{width:min(100%,480px)}.hide-m{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.rt path{stroke-dashoffset:0}.hub circle{opacity:1}.strip:before,.fill{transform:none}.stn b{opacity:1;transform:none}.deck{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="hint" id="hint">← → 키 또는 스와이프로 넘기기 · G 목차</div>
+
+<main class="deck" id="deck">
+
+<!-- 1 cover -->
+<section class="slide dk cover" id="cover" data-t="남양주 100만 대도시 교통 대전환">
+  <div class="in"><div class="grid2">
+    <div style="display:grid;gap:26px">
+      <p class="kick rv">제5차 국가철도망·광역교통시행계획안 반영</p>
+      <h1 class="ttl rv">남양주,<br><em>GTX</em>로 여는<br>강남·도심 30분대</h1>
+      <p class="lead rv">국가가 10년 단위로 세우는 교통 계획에 남양주의 핵심 철도 5개 노선과 수도권 유일의 광역도로 불암산 터널이 한꺼번에 반영되었습니다.</p>
+      <div class="chips rv"><span class="chip D">GTX-D</span><span class="chip E">GTX-E</span><span class="chip F">GTX-F</span><span class="chip L6">6호선 연장</span><span class="chip L8">8호선 연장</span></div>
+      <div class="rv" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><button class="go" data-go="1">발표 시작 <span aria-hidden="true">→</span></button><span class="meta">남양주시 · 수도권 동부 철도 허브 도약</span></div>
+    </div>
+    <div class="mapbox rv"><div class="map" data-map="all" aria-label="제5차 국가철도망 GTX 노선 구상도 위에 GTX-D·E·F 노선을 강조한 지도"></div></div>
+  </div></div>
+</section>
+
+<!-- 2 stats -->
+<section class="slide" id="numbers" data-t="숫자로 보는 교통 대전환">
+  <div class="in">
+    <p class="kick rv">핵심 요약</p>
+    <h2 class="ttl rv">숫자로 보는 남양주 교통 대전환</h2>
+    <div class="stats rv">
+      <div class="st"><small>본계획 반영 철도</small><div class="num D"><b data-n="5">5</b><span>개 노선</span></div><p>GTX-D·E·F 신설, 서울 6·8호선 연장</p></div>
+      <div class="st"><small>추가검토 반영</small><div class="num"><b data-n="1">1</b><span>개 노선</span></div><p>숭의(인천)~별내~송우(포천)선</p></div>
+      <div class="st"><small>남양주→인천 이동</small><div class="num D"><b data-n="49">49</b><span>분</span></div><p>기존 106분에서 57분 단축</p></div>
+      <div class="st"><small>수도권 광역도로 유일 선정</small><div class="num F"><b data-n="3.0" data-d="1">3.0</b><span>km</span></div><p>불암산 터널, 노원 중계동~별내동 왕복 4차로</p></div>
+    </div>
+    <p class="lead rv">어려운 행정 용어는 빼고, 내 생활이 어떻게 편해지는지 차례로 살펴봅니다. 목표는 <b>100만 대도시</b>에 걸맞은 광역교통 기반입니다.</p>
+  </div>
+</section>
+
+<!-- 3 route explorer -->
+<section class="slide" id="routes" data-t="GTX-D·E·F 노선도">
+  <div class="in"><div class="grid2">
+    <div style="display:grid;gap:22px">
+      <p class="kick rv">시속 180km 초고속 급행철도</p>
+      <h2 class="ttl rv">세 개의 GTX가<br>왕숙2·덕소에서 만납니다</h2>
+      <div class="tabs rv" id="rtabs" role="group" aria-label="노선 선택">
+        <button class="tab" data-r="all" aria-pressed="true">전체</button>
+        <button class="tab" data-r="D" aria-pressed="false"><i style="background:var(--D)"></i>GTX-D</button>
+        <button class="tab" data-r="E" aria-pressed="false"><i style="background:var(--E)"></i>GTX-E</button>
+        <button class="tab" data-r="F" aria-pressed="false"><i style="background:var(--F)"></i>GTX-F</button>
+      </div>
+      <div class="rinfo rv" id="rinfo"></div>
+      <p class="note rv">금색 점은 왕숙2역(가칭)과 덕소역입니다. 연한 색은 2단계 구간이며, 노선(안)은 최종 확정·고시 때 바뀔 수 있습니다.</p>
+    </div>
+    <div class="mapbox rv"><div class="map" id="rmap" data-map="all" aria-label="노선을 선택하면 해당 GTX 노선만 강조되는 지도"></div></div>
+  </div></div>
+</section>
+
+<!-- 4 GTX-D -->
+<section class="slide dk" id="gtx-d" data-t="GTX-D 강남·공항 직결축">
+  <div class="in">
+    <p class="kick rv">GTX-D · 강남·공항 직결축</p>
+    <h2 class="ttl rv">남양주에서 강남을 지나<br>인천공항까지 갈아타지 않고</h2>
+    <div class="grid2">
+      <div style="display:grid;gap:18px" class="rv">
+        <p class="lead">왕숙2·덕소에서 출발해 하남 교산(F노선 직결)을 거쳐 서울 강남(삼성), 부천대장을 지나 김포·인천공항으로 바로 연결됩니다.</p>
+        <div class="strip" style="--c:var(--D)">
+          <div class="stn hl"><b></b><span>왕숙2·덕소</span><em>출발</em></div>
+          <div class="stn"><b></b><span>하남 교산</span><em>F 직결</em></div>
+          <div class="stn"><b></b><span>삼성</span><em>강남</em></div>
+          <div class="stn"><b></b><span>부천대장</span><em>환승</em></div>
+          <div class="stn"><b></b><span>인천공항</span><em>김포 장기</em></div>
+        </div>
+      </div>
+      <div class="rv" style="display:grid;gap:16px">
+        <p style="font-weight:700">남양주 → 인천 이동 시간</p>
+        <div class="cmp">
+          <div class="cr"><label>기존 대중교통</label><div class="tr"><div class="fill" style="--w:100%;background:#4b5875">106분</div></div></div>
+          <div class="cr"><label>GTX-D 개통 시</label><div class="tr"><div class="fill" style="--w:46.2%;background:var(--D)">49분</div></div></div>
+        </div>
+        <p><span class="save"><b data-n="57">57</b>분</span> <span style="color:var(--dSoft);font-weight:700">단축</span></p>
+      </div>
+    </div>
+    <p class="note rv">노선도상 GTX-D는 삼성에서 원주 방면으로도 갈라지며, 교산~남양주 팔당 구간은 2단계로 표시되어 있습니다.</p>
+  </div>
+</section>
+
+<!-- 5 GTX-E -->
+<section class="slide" id="gtx-e" data-t="GTX-E 서울 강북 동서횡단">
+  <div class="in">
+    <p class="kick rv" style="color:var(--E)">GTX-E · 서울 강북 동서횡단</p>
+    <h2 class="ttl rv">강북 도심을 가로질러<br>인천공항까지 빠르게</h2>
+    <p class="lead rv">왕숙2역·덕소역에 핵심 정차하며 구리·청량리·광운대·연신내 등 서울 강북 도심을 가로질러 부천대장·인천공항까지 잇습니다.</p>
+    <div class="strip rv" style="--c:var(--E)">
+      <div class="stn"><b></b><span>인천공항</span></div>
+      <div class="stn"><b></b><span>부천대장</span><em>D 공용</em></div>
+      <div class="stn"><b></b><span>연신내</span></div>
+      <div class="stn"><b></b><span>광운대</span></div>
+      <div class="stn"><b></b><span>구리</span></div>
+      <div class="stn hl"><b></b><span>왕숙2</span><em>가칭</em></div>
+      <div class="stn hl"><b></b><span>덕소</span></div>
+    </div>
+    <div class="cards rv">
+      <div class="card"><div class="big" style="color:var(--E)">30분대</div><h3>강북권·서북부 급행 이동</h3><p>서울 강북 도심과 서북부를 30분대로 오갑니다.</p></div>
+      <div class="card"><div class="big" style="color:var(--E)">공항 직결</div><h3>인천~대장 D노선 공용</h3><p>D노선과 구간을 함께 써서 공항 접근성을 크게 높입니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 GTX-F -->
+<section class="slide" id="gtx-f" data-t="GTX-F 수도권 순환·직결">
+  <div class="in"><div class="grid2">
+    <div style="display:grid;gap:22px">
+      <p class="kick rv" style="color:var(--F)">GTX-F · 수도권 순환 & 직결</p>
+      <h2 class="ttl rv">신도시를 순환하고<br>교산에서 강남으로 직결</h2>
+      <p class="lead rv">3기 신도시인 왕숙2지구와 덕소, 하남 교산을 연결하는 1단계가 우선 구간입니다. 교산에서 GTX-D와 직결되어 서울 강남(삼성)까지 한 번에 가는 구상입니다.</p>
+      <div class="cards rv">
+        <div class="card" style="border-top:4px solid var(--F)"><h3>1단계 우선 구간</h3><p>왕숙2역(가칭) · 덕소역 · 하남 교산</p></div>
+        <div class="card" style="border-top:4px solid var(--F2)"><h3>2단계 외곽 순환</h3><p>교산 · 기흥 · 수원 · 시흥 · 부천 · 대곡 · 의정부 · 풍양 · 왕숙2</p></div>
+      </div>
+      <p class="note rv">교산 GTX-D 직결은 계획안의 구상으로, 확정 사항이 아닙니다.</p>
+    </div>
+    <div class="mapbox rv"><div class="map fF" data-map="F" aria-label="GTX-F 1단계와 2단계 구간을 강조한 지도"></div></div>
+  </div></div>
+</section>
+
+<!-- 7 hub -->
+<section class="slide dk" id="hub" data-t="왕숙2·덕소 광역 환승 허브">
+  <div class="in">
+    <p class="kick rv">수도권 동부 철도 허브</p>
+    <h2 class="ttl rv">GTX 3개 노선이 모이는<br>두 개의 환승 거점</h2>
+    <div class="hubg rv">
+      <div class="hc"><h3>왕숙2역(가칭)</h3><div class="chips"><span class="chip D">GTX-D</span><span class="chip E">GTX-E</span><span class="chip F">GTX-F</span><span class="chip L6">6호선 연장</span></div><p>GTX 3개 노선과 서울 6호선이 모두 만나는 사통팔달 중심지로, 강남·도심 30분대 직결과 수도권 어디든 한 번에 가는 교통 편의를 갖춥니다.</p></div>
+      <div class="hc"><h3>덕소역 · 와부</h3><div class="chips"><span class="chip D">GTX-D</span><span class="chip E">GTX-E</span><span class="chip F">GTX-F</span><span class="chip L6">6호선 연장</span></div><p>기존 경의중앙선에 GTX 3개 노선과 6호선 연장이 더해져 수도권 동부의 핵심 거점으로 도약합니다. 인천까지 49분대입니다.</p></div>
+    </div>
+    <div class="cards rv">
+      <div class="card"><div class="big" style="color:var(--D2)">강남</div><p>삼성 직결 (D·F)</p></div>
+      <div class="card"><div class="big" style="color:var(--Elt)">강북</div><p>청량리·광운대·연신내 (E)</p></div>
+      <div class="card"><div class="big" style="color:var(--F2)">교산</div><p>신도시 순환 (F)</p></div>
+      <div class="card"><div class="big" style="color:#fff">공항</div><p>김포·인천공항 (D·E)</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 line 6 -->
+<section class="slide" id="line-6" data-t="서울 6호선 연장">
+  <div class="in">
+    <p class="kick rv" style="color:var(--L6)">서울 지하철 6호선 연장</p>
+    <h2 class="ttl rv">다산·양정·와부에<br>서울 직통 지하철길이 열립니다</h2>
+    <div class="rv"><span class="badge" style="--c:var(--L6)">추가검토 → 본계획 격상</span></div>
+    <div class="strip rv" style="--c:var(--L6)">
+      <div class="stn"><b></b><span>신내</span><em>기존</em></div>
+      <div class="stn ex"><b></b><span>구리</span></div>
+      <div class="stn ex"><b></b><span>다산</span></div>
+      <div class="stn ex hl"><b></b><span>왕숙2</span><em>GTX 환승</em></div>
+      <div class="stn ex"><b></b><span>양정</span></div>
+      <div class="stn ex"><b></b><span>와부</span></div>
+    </div>
+    <div class="cards rv">
+      <div class="card"><h3>무엇이 달라졌나요?</h3><p>4차 계획에서는 ‘나중에 검토해 보자(추가검토)’였지만, 이번 5차 계획에서 정식 추진 사업(본계획)으로 격상되었습니다.</p></div>
+      <div class="card"><h3>기대 효과</h3><p>예비타당성조사(국가가 세금을 들일 가치가 있는지 검사하는 절차)를 밟을 수 있게 되었고, 다산·양정·와부 주민이 서울 도심으로 바로 이동할 수 있습니다.</p></div>
+    </div>
+    <p class="note rv">점선 원은 연장 구간입니다. 경유지는 계획안 표시를 따른 것으로 확정 역명이 아닙니다.</p>
+  </div>
+</section>
+
+<!-- 9 line 8 -->
+<section class="slide" id="line-8" data-t="서울 8호선(별내선) 연장">
+  <div class="in">
+    <p class="kick rv" style="color:var(--L8)">서울 지하철 8호선(별내선) 연장</p>
+    <h2 class="ttl rv">끊겨 있던 종점을 잇고<br>경기 동부 남북축을 완성합니다</h2>
+    <div class="rv"><span class="badge" style="--c:var(--L8)">단절 해소 · 남북축 완성</span></div>
+    <div class="strip rv" style="--c:var(--L8)">
+      <div class="stn"><b></b><span>모란~암사</span><em>기운영 17.7km</em></div>
+      <div class="stn"><b></b><span>별내</span><em>2024.8 개통 12.9km</em></div>
+      <div class="stn ex"><b></b><span>별내별가람</span><em>예타 추진 구간</em></div>
+      <div class="stn ex hl"><b></b><span>청학리</span><em>5차 본계획 반영</em></div>
+      <div class="stn ex"><b></b><span>의정부역</span><em>5차 본계획 반영</em></div>
+    </div>
+    <div class="cards rv">
+      <div class="card"><h3>기존 문제 해결</h3><p>별내별가람역에서 끊겨 있던 종점 단절과, 지하철이 없던 청학리(철도 소외지역) 문제를 한 번에 해결합니다.</p></div>
+      <div class="card"><h3>기대 효과</h3><p>의정부~남양주(청학리·별내)~서울 잠실권이 한 번에 이어지는 경기 동부 남북 철도축이 완성됩니다.</p></div>
+      <div class="card" style="border-top:4px solid #5a4bb5"><h3>추가검토 · 숭의~별내~송우선</h3><p>인천에서 별내를 거쳐 포천까지 잇는 광역 노선입니다. 본계획으로 격상되도록 타당성을 보완해 계속 추진합니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 tunnel -->
+<section class="slide" id="tunnel" data-t="(가칭) 불암산 터널">
+  <div class="in">
+    <p class="kick rv" style="color:var(--F)">수도권 광역도로 중 유일 선정</p>
+    <h2 class="ttl rv">산 하나를 뚫어 서울로 직통,<br>(가칭) 불암산 터널</h2>
+    <div class="rv">
+      <div class="tun"><svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-label="불암산을 관통하는 터널 단면도">
+        <path d="M120 170 Q220 150 300 110 Q360 70 420 40 Q470 18 520 34 Q560 50 590 30 Q640 8 700 60 Q780 130 880 170Z" fill="#2f6b48"/>
+        <path d="M200 170 Q300 140 380 100 Q440 72 500 80 Q560 90 620 70 Q700 60 800 170Z" fill="#3f8a5c" opacity=".7"/>
+        <path d="M0 172 H1000" stroke="#9aa3b5" stroke-width="3"/>
+        <path d="M250 163 H750" stroke="#0f1628" stroke-width="26" stroke-linecap="round" opacity=".8"/>
+        <path class="rd" d="M0 163 H1000" stroke="#f2b705" stroke-width="6" stroke-linecap="round" fill="none"/>
+      </svg></div>
+      <div class="tunl"><span>서울 노원 중계동 (백사마을 인근)</span><span style="color:var(--F)">터널 약 1.5km</span><span>남양주 별내동</span></div>
+    </div>
+    <div class="specs rv">
+      <div><small>사업 구간</small><strong>중계동~별내동</strong><p>백사마을 인근 연결</p></div>
+      <div><small>도로 규모</small><strong>왕복 4차로 3.0km</strong><p>서울 1.5km + 남양주 1.5km</p></div>
+      <div><small>터널 구간</small><strong>약 1.5km</strong><p>불암산 관통 직결</p></div>
+      <div><small>추정 사업비</small><strong>약 2,500억 원</strong><p>광역도로 국비 지원 대상</p></div>
+    </div>
+    <div class="cards rv">
+      <div class="card"><h3>서울 동북부 직결</h3><p>별내권역에서 노원구 중계동 등 서울 동북부로 넘어가는 새 직결 통로가 생깁니다.</p></div>
+      <div class="card"><h3>상습 정체 해소</h3><p>출퇴근 때마다 막히던 화랑로·덕내로의 차량을 분산시킵니다.</p></div>
+      <div class="card"><h3>신도시 수요 선제 대응</h3><p>늘어날 왕숙신도시와 100만 대도시의 교통량을 미리 대비합니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 simulator -->
+<section class="slide" id="my-town" data-t="우리 동네 교통 변화">
+  <div class="in">
+    <p class="kick rv">우리 동네 교통 변화 시뮬레이터</p>
+    <h2 class="ttl rv">우리 동네는 무엇이 달라질까요?</h2>
+    <div class="rg rv" id="rg" role="group" aria-label="동네 선택"></div>
+    <div class="res rv" id="res" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- 12 roadmap -->
+<section class="slide dk" id="roadmap" data-t="향후 3단계 추진 로드맵">
+  <div class="in">
+    <p class="kick rv">계획을 현실로</p>
+    <h2 class="ttl rv">앞으로의 3단계 추진 로드맵</h2>
+    <p class="lead rv">계획안에 반영된 노선이 실제 착공과 개통까지 차질 없이 이어지도록 대응합니다.</p>
+    <div class="steps rv">
+      <div class="stp"><small>1단계</small><h3>최종 확정·고시</h3><p>관계기관 협의와 심의를 거쳐 제5차 국가철도망 및 광역교통시행계획 최종안에 변동 없이 확정되도록 합니다.</p></div>
+      <div class="stp"><small>2단계</small><h3>예비타당성조사 선제 대응</h3><p>실제 공사의 관문인 예비타당성조사(경제성 평가)를 통과하도록 왕숙신도시 등 대규모 인구 수요를 반영해 미리 준비합니다.</p></div>
+      <div class="stp"><small>3단계</small><h3>추가검토 사업 병행 추진</h3><p>숭의~별내~송우선 등 연계 노선도 타당성을 보완해 정식 사업으로 추진되도록 계속 건의합니다.</p></div>
+    </div>
+    <div class="warn rv">ⓘ 노선(안)은 관계기관 협의 및 최종 확정·고시 때 바뀔 수 있습니다.</div>
+  </div>
+</section>
+
+<!-- 13 share -->
+<section class="slide" id="share" data-t="이웃·가족 공유하기">
+  <div class="in"><div class="grid2" style="align-items:start">
+    <div style="display:grid;gap:22px">
+      <p class="kick rv">함께 알리기</p>
+      <p class="end rv" style="color:var(--ink)">남양주가 <em style="color:var(--D)">100만 대도시</em> 교통망을 갖춥니다.</p>
+      <p class="lead rv">이웃·가족에게 보낼 요약 문구를 고르고 복사해 보세요.</p>
+      <div class="tabs rv" id="stabs" role="group" aria-label="문구 종류">
+        <button class="tab" data-s="chat" aria-pressed="true">단톡방용</button>
+        <button class="tab" data-s="family" aria-pressed="false">가족 설명용</button>
+        <button class="tab" data-s="sns" aria-pressed="false">SNS 요약용</button>
+      </div>
+    </div>
+    <div class="sh rv">
+      <textarea id="stext" readonly aria-label="공유 문구"></textarea>
+      <button class="cp" id="copy">문구 복사하기</button>
+      <p class="note">남양주시 제5차 국가철도망 구축계획안 및 제5차 광역교통시행계획안 반영 핵심 요약 · 노선(안)은 최종 확정·고시 때 바뀔 수 있습니다.</p>
+    </div>
+  </div></div>
+</section>
+
+</main>
+
+<nav class="bar" aria-label="슬라이드 이동">
+  <span class="pg" id="pg">1 / 13</span>
+  <span class="sp"></span>
+  <button class="cb" id="ovb" aria-label="목차 보기"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></button>
+  <button class="cb hide-m" id="fsb" aria-label="전체 화면"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button class="cb" id="prev" aria-label="이전 슬라이드"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="cb" id="next" aria-label="다음 슬라이드"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</nav>
+<div class="ov" id="ov" role="dialog" aria-label="목차"><h2>목차</h2><div class="ovg" id="ovg"></div></div>
+
+<script>
+{
+const R={
+ D:{t:'translate(2 -2)',p1:['M105.5 220.5 C113 234 118 246 125.5 258.5 L155.5 292 C164 302 174 311 182.5 321','M30 365.5 C39 364 45 364 56 364 H69 C75 364 77 357 80.5 351 C88 347 96 341 106.5 339.5 L136.5 339.5 L158 340.5 Q162 340 165 337 L176 325 L182.5 321','M182.5 321 C187 329 188.5 338 190.5 348 C193 357 193 367 197 375 Q201 380 207 383.5 Q214 387 220 382 Q225 379 231 372 Q235 369 242.5 368.5 Q249 370 256 370 L276 363.5 Q287 366 299 372 Q304 373 309 372 Q316 372 320 368 L327.5 358.5 Q334 349 341 348 L358.5 343.5','M358.5 343.5 Q365 351 371 354 L385 364 C391 370 393 378 398 383 L401 407 Q402 414 405 418 Q408 423 414 427 L429 437 C433 443 431 456 436 466 C441 469 449 466 458 466 Q462 466 464 448 Q465 444 472 445 Q482 446 486 442 Q491 437 496 429 Q500 422 505 417 Q509 414 514 412 Q525 410 545 411','M358.5 343.5 Q369 342 380 340 Q389 336 397 330 L407 323 L445 335'],p2:['M445 335 Q452 337 454 337 Q460 339 462 337 Q466 336 470 332 L477 326 Q481 322 483 319 L489 312']},
+ E:{t:'translate(2 -2)',p1:['M30.5 365.5 Q33 368.3 38 368.3 L56 369.1 L72 368.3 Q76.3 368.1 79.2 363.8 L85.8 356.5 Q94 348.5 107.3 347 L137.8 346 L158.5 346.5 Q163.4 346.6 169 341.5 L184.5 329.3','M184.5 329.3 L202 325.5 Q227 320 237.3 313.8 Q246 305.5 258.5 286 Q262 279 267.5 265 Q273 255 284 253.3','M284 253.3 Q299 250 305.8 258.8 L331.5 264 Q340 254.5 348 250 Q354 247 358.8 247.3 L381.3 251.5 L408.5 264.8','M408.5 264.8 L434.8 254.3 Q437 254 438.3 257 L450.3 279.5'],p2:[]},
+ F:{t:'',p1:['M442.2 248 Q445 257 452 277.5 Q454.7 283 453.1 294 L450.1 313 Q449.5 324 446.8 333'],p2:['M446.8 333 Q435 337 418 340 Q411 343 408 357 L402.5 375.5 Q403.2 399 404 424 L404.5 442.2 Q404.4 447 401 451 L390.5 470 Q389 474 389 485 L387 530.5 L395.5 546.5 L395.5 554 Q395.5 559.5 391 559.5 L374.5 559.5 Q372 559.5 370 562 L362 572 L352 572 Q349 572 347 568 L344 562 Q342 559 338 558 L327 554.5 Q323 553 320.5 555.5','M320.5 555.5 L316 564.5 Q311 570 296 576.5 L267 572 Q258 569.5 249.5 561.5 Q246 555.5 237 553.5 Q232 552 229 544 L231 524.5 Q230 519 224 514 L200 508 L200 488 Q201 479 198 472 L197.5 453 Q197.5 443 189 434 L185 419 L183.7 404.3 Q187 391 192.4 382 Q195 378 190 369 Q185 365 187 360 L192.3 346.3 Q195 336 200 326 Q203 320 202.3 310 Q202 303 196.3 294.7 Q195 286 191 276 Q189 272 193 268 L204.4 253 Q206 250 203.5 244 L200 232.3','M200 232.3 L228.7 205.3 Q235 200 247 195 L264 190.7 Q273 189 275 177 L280.7 159.3 Q287 155 296.7 155 Q302 154 305 151 L334 142.7 Q344 140 350.3 140 Q356 140 361.5 144 L368.7 147.2 L374.7 145.7 Q385 143.2 392 146.5 Q405 153 427.7 182 L426.3 216 Q429.5 230 442.2 248']}
+};
+const ORDER={all:['F','E','D'],F:['F']};
+function seg(k,d,ph,delay){return `<g class="rt r${k} ${ph}"><path class="ed" pathLength="100" d="${d}" style="animation-delay:${delay}s"/><path class="co" pathLength="100" d="${d}" style="animation-delay:${delay}s"/></g>`}
+function buildMap(el){
+  const keys=ORDER[el.dataset.map]||ORDER.all;let s='',t=.5;
+  for(const k of keys){const r=R[k];s+=`<g class="lg g${k}" transform="${r.t}">`;
+    r.p1.forEach(d=>{s+=seg(k,d,'p1',t);t+=.28});
+    r.p2.forEach(d=>{s+=seg(k,d,'p2',t);t+=.28});
+    s+='</g>'}
+  s+=`<g class="hub"><circle class="pl" cx="442.2" cy="248" r="6"/><circle class="pl" cx="452" cy="277.5" r="6" style="animation-delay:2.9s"/><circle cx="442.2" cy="248" r="6"/><circle cx="452" cy="277.5" r="6"/></g>`;
+  el.innerHTML=`<img src="map.png" alt="" width="567" height="717"><div class="veil"></div><svg viewBox="0 0 567 717" aria-hidden="true">${s}</svg>`;
+}
+document.querySelectorAll('[data-map]').forEach(buildMap);
+
+/* route explorer */
+const RI={
+ all:{c:'var(--ink)',h:'GTX-D · E · F',s:'남양주를 지나는 세 개의 급행철도',b:'왕숙2지구와 덕소권을 중심으로 서울 강남·강북·인천공항까지 갈아타지 않고 30분대에 닿는 급행 철도망입니다.',l:['GTX-D 강남·공항 직결축','GTX-E 서울 강북 동서횡단','GTX-F 수도권 순환과 교산 직결']},
+ D:{c:'var(--D)',h:'GTX-D',s:'남양주 ~ 강남 ~ 인천공항',b:'왕숙2·덕소에서 하남 교산(F노선 직결)을 거쳐 서울 강남(삼성), 부천대장을 지나 김포·인천공항으로 연결됩니다.',l:['남양주→인천 106분에서 49분으로 57분 단축','삼성에서 원주 방면 분기','교산~팔당 구간은 2단계']},
+ E:{c:'var(--E)',h:'GTX-E',s:'왕숙2·덕소 ~ 연신내 ~ 인천공항',b:'왕숙2역·덕소역에 정차하며 구리·청량리·광운대·연신내 등 강북 도심을 가로질러 부천대장·인천공항까지 잇습니다.',l:['서울 강북권·서북부 30분대 급행 이동','인천~대장 구간은 D노선과 공용']},
+ F:{c:'var(--F)',h:'GTX-F',s:'왕숙2·덕소 ~ 하남 교산 ~ 강남',b:'1단계는 왕숙2~덕소~교산 우선 구간, 2단계는 수원·시흥·부천·대곡·의정부·풍양을 도는 외곽 순환입니다.',l:['교산에서 GTX-D 직결 구상, 강남(삼성)까지 한 번에','신도시 거점 간 30분대 순환 교통망']}
+};
+const rmap=document.getElementById('rmap'),rinfo=document.getElementById('rinfo');
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showR(k){const i=RI[k];
+  rmap.classList.remove('fD','fE','fF');if(k!=='all')rmap.classList.add('f'+k);
+  document.querySelectorAll('#rtabs .tab').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===k));
+  rinfo.style.setProperty('--c',i.c);
+  rinfo.innerHTML=`<div class="fade"><h3>${i.h}</h3><p class="sub">${i.s}</p><p>${i.b}</p><ul>${i.l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+}
+document.getElementById('rtabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)showR(b.dataset.r)});
+showR('all');
+
+/* simulator */
+const C={D:['D','GTX-D'],E:['E','GTX-E'],F:['F','GTX-F'],L6:['L6','6호선 연장'],L6u:['L6','6호선 연장 (본계획 격상)'],L8:['L8','8호선 의정부 연장'],L8b:['L8','8호선(별내선) 연장'],T:['R','불암산 터널'],X:['X','숭의~별내~송우선 (추가검토)']};
+const town={
+ '왕숙2지구':{b:['D','E','F','L6'],s:'남양주 최고의 광역 환승 허브로 탄생합니다. GTX 3개 노선과 서울 6호선이 모두 만나는 사통팔달 중심지가 됩니다.',d:'서울 강남(삼성), 강북(청량리·연신내), 서울 도심, 하남 교산, 김포·인천공항',e:'강남·도심 30분대 직결, 수도권 어디든 한 번에 이동'},
+ '덕소·와부':{b:['D','E','F','L6'],s:'경의중앙선에 GTX 3개 노선과 서울 6호선 연장까지 더해져, 덕소역과 와부 일대가 수도권 동부 핵심 거점으로 도약합니다.',d:'서울 강남(삼성), 청량리·연신내, 하남 교산, 인천공항(49분대)',e:'남양주~인천 106분→49분, 강남·도심 출퇴근 시간 크게 절감'},
+ '다산':{b:['L6u'],s:'추가검토 사업이던 서울 6호선 연장이 정식 본계획으로 올라갔습니다. 서울 도심으로 바로 나가는 지하철길이 열립니다.',d:'구리, 신내, 서울 도심(태릉입구·석계·동묘앞 등) 직통 연결',e:'예비타당성조사 추진 기반 마련, 서울 강북·도심 접근성 강화'},
+ '별내·별내별가람':{b:['L8','T','X'],s:'8호선 단절 구간이 이어지고, 노원구 중계동과 바로 통하는 불암산 터널까지 선정되어 철도와 도로가 동시에 뚫립니다.',d:'잠실·모란, 의정부역, 서울 노원구 중계동(동북부)',e:'화랑로·덕내로 정체 해소, 경기 북부~잠실 철도망 완성'},
+ '청학리':{b:['L8b'],s:'지하철이 없어 불편했던 청학리에 서울 8호선 연장 노선이 본계획으로 반영되었습니다.',d:'별내별가람, 별내, 서울 잠실권, 의정부역',e:'철도 소외지역 해소, 잠실·강남권 접근성 개선'},
+ '양정':{b:['L6u'],s:'왕숙2지구와 와부 사이를 잇는 서울 6호선 연장 노선에 포함되어, 서울 도심으로 바로 가는 철도망을 갖춥니다.',d:'왕숙2, 다산, 구리, 신내 및 서울 도심 직통',e:'왕숙2 GTX 환승역 접근성 향상, 서울 도심 직통 지하철 이용'}
+};
+const rg=document.getElementById('rg'),res=document.getElementById('res');
+rg.innerHTML=Object.keys(town).map(n=>`<button data-n="${esc(n)}" aria-pressed="false">${esc(n)}</button>`).join('');
+function showT(n){const t=town[n];
+  rg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===n));
+  res.innerHTML=`<div class="fade" style="display:grid;gap:16px"><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><h3>${n}</h3><div class="chips">${t.b.map(k=>`<span class="chip ${C[k][0]}">${C[k][1]}</span>`).join('')}</div></div><p class="sum">${t.s}</p><div class="two"><div><small>주요 연결 목적지</small>${t.d}</div><div><small>핵심 체감 효과</small>${t.e}</div></div></div>`;
+}
+rg.addEventListener('click',e=>{const b=e.target.closest('button');if(b)showT(b.dataset.n)});
+showT('왕숙2지구');
+
+/* share */
+const SH={
+ chat:`[남양주 교통 소식 공유 🚆]\n제5차 국가철도망·광역교통계획안에 남양주 핵심 노선이 반영됐어요!\n\n✅ GTX-D·E·F 신설: 왕숙2·덕소에서 강남·강북 30분대! 인천공항도 106분→49분 단축\n✅ 서울 6호선 연장: 신내~다산~왕숙2~와부 본계획 격상\n✅ 서울 8호선 연장: 별내별가람~청학리~의정부역 연결\n✅ 불암산 터널: 노원 중계동~별내동 직결 (수도권 광역도로 유일 선정!)\n\n※ 노선(안)은 최종 확정·고시 때 바뀔 수 있어요.`,
+ family:`우리 동네 남양주에 좋은 교통 소식이 있어서 쉽게 정리해 보내드려요 😊\n\n1. 초고속 기차(GTX-D·E·F)가 왕숙2와 덕소로 들어와서 서울 강남이나 인천공항 가기가 훨씬 빨라진대요.\n2. 서울 6호선(다산·와부)이랑 8호선(청학리·의정부)도 정식 계획에 들어가서 지하철 타기 편해져요.\n3. 별내에서 서울 노원으로 바로 넘어가는 '불암산 터널'도 수도권에서 유일하게 뽑혀서 차 막히는 것도 덜해질 거래요!`,
+ sns:`🚄 남양주 100만 대도시 교통 대전환!\n제5차 국가철도망·광역교통시행계획안 핵심 5개 철도 + 수도권 유일 광역도로 반영\n\n• GTX-D·E·F: 강남·도심 30분대, 인천 106분→49분\n• 6호선 연장: 신내~다산~왕숙2~와부 (본계획 격상)\n• 8호선 연장: 별내별가람~청학리~의정부역\n• 불암산 터널: 노원 중계~남양주 별내 3.0km 직결\n\n#남양주 #GTX #6호선연장 #8호선연장 #불암산터널`
+};
+const stext=document.getElementById('stext'),copy=document.getElementById('copy');
+function showS(k){stext.value=SH[k];document.querySelectorAll('#stabs .tab').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k));copy.textContent='문구 복사하기';copy.classList.remove('ok')}
+document.getElementById('stabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)showS(b.dataset.s)});
+copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(stext.value);copy.textContent='복사되었습니다 ✓';copy.classList.add('ok')}catch(err){stext.focus();stext.select();copy.textContent='선택됨, Ctrl+C로 복사하세요'}});
+showS('chat');
+
+/* deck nav */
+const deck=document.getElementById('deck'),slides=[...deck.children],N=slides.length;
+const pg=document.getElementById('pg'),prog=document.getElementById('prog'),ov=document.getElementById('ov'),ovg=document.getElementById('ovg'),hint=document.getElementById('hint');
+let cur=0;
+ovg.innerHTML=slides.map((s,i)=>`<button data-i="${i}"><i>${String(i+1).padStart(2,'0')}</i>${esc(s.dataset.t)}</button>`).join('');
+function go(i){i=Math.max(0,Math.min(N-1,i));slides[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',inline:'start',block:'nearest'})}
+function countUp(s){s.querySelectorAll('[data-n]').forEach(el=>{if(el.tagName==='BUTTON')return;const to=+el.dataset.n,dc=+(el.dataset.d||0),t0=performance.now(),dur=1200;
+  const f=now=>{const p=Math.min(1,(now-t0)/dur),v=to*(1-Math.pow(1-p,3));el.textContent=v.toFixed(dc);if(p<1)requestAnimationFrame(f)};
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(f)})}
+function setCur(i){if(i===cur&&slides[i].classList.contains('on'))return;cur=i;
+  slides.forEach((s,j)=>{if(j===i){if(!s.classList.contains('on')){s.classList.add('on');countUp(s)}}else s.classList.remove('on')});
+  pg.textContent=`${i+1} / ${N}`;prog.style.width=`${(i+1)/N*100}%`;
+  ovg.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('cur',j===i));
+  const h='#'+slides[i].id;if(location.hash!==h)history.replaceState(null,'',h);
+  if(i>0)hint.classList.add('hide');
+}
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.intersectionRatio>.6)setCur(slides.indexOf(e.target))},{root:deck,threshold:[.6]});
+slides.forEach(s=>io.observe(s));
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+const toggleOv=o=>{ov.classList.toggle('open',o);if(o)ovg.querySelector('.cur')?.focus()};
+document.getElementById('ovb').onclick=()=>toggleOv(!ov.classList.contains('open'));
+ovg.onclick=e=>{const b=e.target.closest('button');if(b){toggleOv(false);go(+b.dataset.i)}};
+ov.onclick=e=>{if(e.target===ov)toggleOv(false)};
+document.getElementById('fsb').onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch(err){}};
+addEventListener('keydown',e=>{
+  if(e.target.tagName==='TEXTAREA')return;
+  const k=e.key;
+  if(k==='Escape'&&ov.classList.contains('open')){toggleOv(false);return}
+  if(['ArrowRight','PageDown',' '].includes(k)){e.preventDefault();go(cur+1)}
+  else if(['ArrowLeft','PageUp'].includes(k)){e.preventDefault();go(cur-1)}
+  else if(k==='Home'){e.preventDefault();go(0)}else if(k==='End'){e.preventDefault();go(N-1)}
+  else if(k==='g'||k==='G')toggleOv(!ov.classList.contains('open'));
+  else if(k==='f'||k==='F')document.getElementById('fsb').click();
+});
+function fromHash(){const i=slides.findIndex(s=>'#'+s.id===location.hash);if(i>=0){deck.style.scrollBehavior='auto';slides[i].scrollIntoView({inline:'start',block:'nearest'});deck.style.scrollBehavior='';setCur(i)}else setCur(0)}
+addEventListener('hashchange',fromHash);
+addEventListener('resize',()=>slides[cur].scrollIntoView({inline:'start',block:'nearest'}));
+fromHash();
+setTimeout(()=>hint.classList.add('hide'),6000);
+}
+</script>
+</body>
+</html>
